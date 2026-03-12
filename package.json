@@ -1,0 +1,133 @@
+{
+  "name": "culture-amp-analytics-dashboard",
+  "version": "1.0.0",
+  "description": "Employee Survey Data Analytics Platform for Culture Amp",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "dev:backend": "npm run dev --workspace=packages/backend",
+    "dev:shared": "npm run dev --workspace=packages/shared",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspaces --if-present",
+    "build:frontend": "npm run build --workspace=packages/frontend",
+    "build:backend": "npm run build --workspace=packages/backend",
+    "build:shared": "npm run build --workspace=packages/shared",
+    "test": "npm run test --workspaces --if-present",
+    "test:frontend": "npm run test --workspace=packages/frontend",
+    "test:backend": "npm run test --workspace=packages/backend",
+    "test:watch": "npm run test:watch --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "test:e2e": "npm run test:e2e --workspace=packages/frontend",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx --ignore-path .gitignore",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix --ignore-path .gitignore",
+    "lint:frontend": "npm run lint --workspace=packages/frontend",
+    "lint:backend": "npm run lint --workspace=packages/backend",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md,yml,yaml}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md,yml,yaml}\" --ignore-path .gitignore",
+    "type-check": "npm run type-check --workspaces --if-present",
+    "type-check:frontend": "npm run type-check --workspace=packages/frontend",
+    "type-check:backend": "npm run type-check --workspace=packages/backend",
+    "clean": "npm run clean --workspaces --if-present && rm -rf node_modules",
+    "clean:install": "npm run clean && npm install",
+    "reset": "npm run clean && rm -rf package-lock.json packages/*/package-lock.json && npm install",
+    "prepare": "husky install",
+    "postinstall": "npm run build:shared",
+    "precommit": "lint-staged",
+    "db:generate": "npm run db:generate --workspace=packages/backend",
+    "db:push": "npm run db:push --workspace=packages/backend",
+    "db:migrate": "npm run db:migrate --workspace=packages/backend",
+    "db:seed": "npm run db:seed --workspace=packages/backend",
+    "db:studio": "npm run db:studio --workspace=packages/backend",
+    "db:reset": "npm run db:reset --workspace=packages/backend",
+    "docker:build": "docker-compose build",
+    "docker:build:prod": "docker-compose -f docker-compose.prod.yml build",
+    "docker:up": "docker-compose up -d",
+    "docker:up:prod": "docker-compose -f docker-compose.prod.yml up -d",
+    "docker:down": "docker-compose down",
+    "docker:down:prod": "docker-compose -f docker-compose.prod.yml down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:logs:prod": "docker-compose -f docker-compose.prod.yml logs -f",
+    "docker:clean": "docker-compose down -v --remove-orphans && docker system prune -f",
+    "docker:clean:prod": "docker-compose -f docker-compose.prod.yml down -v --remove-orphans && docker system prune -f",
+    "build:prod": "cross-env NODE_ENV=production npm run build",
+    "deploy:staging": "npm run build:prod && docker-compose -f docker-compose.prod.yml up -d --build",
+    "deploy:prod": "npm run build:prod && docker-compose -f docker-compose.prod.yml up -d --build",
+    "health:check": "curl -f http://localhost:3001/api/health && curl -f http://localhost:3000/health",
+    "start": "npm run start --workspace=packages/backend",
+    "start:prod": "NODE_ENV=production npm run start --workspace=packages/backend"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.7.2",
+    "@typescript-eslint/parser": "^6.7.2",
+    "@types/node": "^20.6.3",
+    "concurrently": "^8.2.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.50.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.28.1",
+    "eslint-plugin-jsx-a11y": "^6.7.1",
+    "eslint-plugin-prettier": "^5.0.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "husky": "^8.0.3",
+    "lint-staged": "^14.0.1",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2",
+    "wait-on": "^7.0.1"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md,yml,yaml}": [
+      "prettier --write"
+    ],
+    "package*.json": [
+      "prettier --write"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/culture-amp-analytics-dashboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/culture-amp-analytics-dashboard/issues"
+  },
+  "homepage": "https://github.com/your-username/culture-amp-analytics-dashboard#readme",
+  "keywords": [
+    "culture-amp",
+    "analytics",
+    "survey",
+    "employee-experience",
+    "react",
+    "typescript",
+    "node.js",
+    "postgresql",
+    "redis",
+    "ai",
+    "claude"
+  ]
+}

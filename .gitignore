@@ -1,0 +1,27 @@
+node_modules/
+dist/
+build/
+.next/
+.env
+.env.local
+.env.*.local
+!.env.example
+logs/
+*.log
+*.db
+*.sqlite
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.env.development
+.env.production
+.env.test
+.env.staging
+.claude/
+.claude/
+# Nested env files
+packages/**/.env
+packages/**/.env.local
+packages/**/.env.*.local

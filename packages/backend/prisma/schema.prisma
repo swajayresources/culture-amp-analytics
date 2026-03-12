@@ -1,0 +1,453 @@
+// This is your Prisma schema file.
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==============================================
+// CORE ENTITIES
+// ==============================================
+
+model Organization {
+  id                String              @id @default(uuid())
+  name              String              @db.VarChar(255)
+  domain            String              @unique @db.VarChar(255)
+  industry          String?             @db.VarChar(100)
+  size              OrganizationSize?
+  country           String?             @db.VarChar(2) // ISO 3166-1 alpha-2
+  timezone          String              @default("UTC") @db.VarChar(50)
+  settings          Json?               // Organization-specific settings
+  isActive          Boolean             @default(true) @map("is_active")
+  subscriptionTier  SubscriptionTier    @default(BASIC) @map("subscription_tier")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+
+  // Relations
+  departments       Department[]
+  users             User[]
+  surveys           Survey[]
+  surveyTemplates   SurveyTemplate[]
+  auditLogs         AuditLog[]
+
+  @@map("organizations")
+}
+
+model Department {
+  id             String       @id @default(uuid())
+  organizationId String       @map("organization_id")
+  parentId       String?      @map("parent_id") // For hierarchical structure
+  name           String       @db.VarChar(255)
+  description    String?      @db.Text
+  level          Int          @default(0) // 0 = root, 1 = division, 2 = department, etc.
+  path           String       @db.VarChar(1000) // Materialized path for efficient queries
+  isActive       Boolean      @default(true) @map("is_active")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  // Relations
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parent         Department?  @relation("DepartmentHierarchy", fields: [parentId], references: [id])
+  children       Department[] @relation("DepartmentHierarchy")
+  users          User[]
+  surveyTargets  SurveyTarget[]
+
+  @@unique([organizationId, name])
+  @@index([organizationId, path])
+  @@index([parentId])
+  @@map("departments")
+}
+
+model User {
+  id               String            @id @default(uuid())
+  organizationId   String            @map("organization_id")
+  departmentId     String?           @map("department_id")
+  email            String            @unique @db.VarChar(255)
+  firstName        String            @map("first_name") @db.VarChar(100)
+  lastName         String            @map("last_name") @db.VarChar(100)
+  role             UserRole          @default(EMPLOYEE)
+  jobTitle         String?           @map("job_title") @db.VarChar(100)
+  managerId        String?           @map("manager_id")
+  employeeId       String?           @unique @map("employee_id") @db.VarChar(50)
+  startDate        DateTime?         @map("start_date") @db.Date
+  passwordHash     String            @map("password_hash") @db.VarChar(255)
+  isActive         Boolean           @default(true) @map("is_active")
+  lastLoginAt      DateTime?         @map("last_login_at")
+  emailVerifiedAt  DateTime?         @map("email_verified_at")
+  preferences      Json?             // User preferences (notifications, language, etc.)
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  // Relations
+  organization     Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  department       Department?       @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  manager          User?             @relation("ManagerEmployee", fields: [managerId], references: [id])
+  directReports    User[]            @relation("ManagerEmployee")
+  createdSurveys   Survey[]          @relation("SurveyCreator")
+  surveyResponses  SurveyResponse[]
+  auditLogs        AuditLog[]
+  sessions         UserSession[]
+
+  @@index([organizationId, isActive])
+  @@index([departmentId])
+  @@index([managerId])
+  @@map("users")
+}
+
+model UserSession {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  token       String    @unique @db.VarChar(255)
+  deviceInfo  Json?     @map("device_info") // Browser, OS, device type
+  ipAddress   String    @map("ip_address") @db.Inet
+  isActive    Boolean   @default(true) @map("is_active")
+  expiresAt   DateTime  @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+// ==============================================
+// SURVEY ENTITIES
+// ==============================================
+
+model SurveyTemplate {
+  id               String           @id @default(uuid())
+  organizationId   String           @map("organization_id")
+  name             String           @db.VarChar(255)
+  description      String?          @db.Text
+  category         SurveyCategory
+  questionSchema   Json             @map("question_schema") // Survey.js compatible JSON
+  defaultSettings  Json?            @map("default_settings")
+  isPublic         Boolean          @default(false) @map("is_public") // Available to other organizations
+  version          Int              @default(1)
+  isActive         Boolean          @default(true) @map("is_active")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  // Relations
+  organization     Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  surveys          Survey[]
+
+  @@index([organizationId, category])
+  @@index([isPublic, category])
+  @@map("survey_templates")
+}
+
+model Survey {
+  id                String              @id @default(uuid())
+  organizationId    String              @map("organization_id")
+  templateId        String?             @map("template_id")
+  createdById       String              @map("created_by_id")
+  title             String              @db.VarChar(255)
+  description       String?             @db.Text
+  category          SurveyCategory
+  status            SurveyStatus        @default(DRAFT)
+  questionSchema    Json                @map("question_schema") // Survey.js compatible JSON
+  settings          Json?               // Survey-specific settings (anonymity, etc.)
+  version           Int                 @default(1)
+  launchDate        DateTime?           @map("launch_date")
+  closeDate         DateTime?           @map("close_date")
+  reminderSchedule  Json?               @map("reminder_schedule") // Email reminder configuration
+  isAnonymous       Boolean             @default(false) @map("is_anonymous")
+  allowMultiple     Boolean             @default(false) @map("allow_multiple") // Multiple responses per user
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+  publishedAt       DateTime?           @map("published_at")
+
+  // Relations
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  template          SurveyTemplate?     @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  createdBy         User                @relation("SurveyCreator", fields: [createdById], references: [id])
+  targets           SurveyTarget[]
+  responses         SurveyResponse[]
+  analytics         SurveyAnalytics[]
+  reminders         SurveyReminder[]
+  auditLogs         AuditLog[]
+
+  @@index([organizationId, status])
+  @@index([createdById])
+  @@index([category, status])
+  @@index([launchDate, closeDate])
+  @@map("surveys")
+}
+
+model SurveyTarget {
+  id             String       @id @default(uuid())
+  surveyId       String       @map("survey_id")
+  departmentId   String?      @map("department_id")
+  userId         String?      @map("user_id")
+  targetType     TargetType   @map("target_type")
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  // Relations
+  survey         Survey       @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  department     Department?  @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@unique([surveyId, departmentId, userId])
+  @@index([surveyId])
+  @@map("survey_targets")
+}
+
+model SurveyResponse {
+  id               String              @id @default(uuid())
+  surveyId         String              @map("survey_id")
+  userId           String?             @map("user_id") // Null for anonymous responses
+  sessionId        String              @map("session_id") // For tracking anonymous users
+  responseData     Json                @map("response_data") // Survey.js response format
+  metadata         Json?               // Device info, completion time, etc.
+  status           ResponseStatus      @default(IN_PROGRESS)
+  startedAt        DateTime            @default(now()) @map("started_at")
+  completedAt      DateTime?           @map("completed_at")
+  submittedAt      DateTime?           @map("submitted_at")
+  ipAddress        String?             @map("ip_address") @db.Inet
+  userAgent        String?             @map("user_agent") @db.Text
+  completionTime   Int?                @map("completion_time") // Seconds
+  isPartial        Boolean             @default(false) @map("is_partial")
+
+  // Relations
+  survey           Survey              @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  user             User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([surveyId, userId, sessionId])
+  @@index([surveyId, status])
+  @@index([userId])
+  @@index([completedAt])
+  @@map("survey_responses")
+}
+
+model SurveyReminder {
+  id            String         @id @default(uuid())
+  surveyId      String         @map("survey_id")
+  userId        String         @map("user_id")
+  reminderType  ReminderType   @map("reminder_type")
+  scheduledAt   DateTime       @map("scheduled_at")
+  sentAt        DateTime?      @map("sent_at")
+  status        ReminderStatus @default(PENDING)
+  emailSubject  String?        @map("email_subject") @db.VarChar(255)
+  emailBody     String?        @map("email_body") @db.Text
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  // Relations
+  survey        Survey         @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  @@index([surveyId, status])
+  @@index([scheduledAt, status])
+  @@map("survey_reminders")
+}
+
+// ==============================================
+// ANALYTICS ENTITIES
+// ==============================================
+
+model SurveyAnalytics {
+  id                    String    @id @default(uuid())
+  surveyId              String    @unique @map("survey_id")
+  totalInvited          Int       @default(0) @map("total_invited")
+  totalStarted          Int       @default(0) @map("total_started")
+  totalCompleted        Int       @default(0) @map("total_completed")
+  completionRate        Float     @default(0) @map("completion_rate") // Percentage
+  averageCompletionTime Int       @default(0) @map("average_completion_time") // Seconds
+  responsesByDepartment Json?     @map("responses_by_department")
+  responsesByRole       Json?     @map("responses_by_role")
+  responseDistribution  Json?     @map("response_distribution") // Question-level analytics
+  sentimentScores       Json?     @map("sentiment_scores") // AI-generated sentiment analysis
+  keyInsights           Json?     @map("key_insights") // AI-generated insights
+  lastCalculatedAt      DateTime? @map("last_calculated_at")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  survey                Survey    @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  @@index([surveyId])
+  @@map("survey_analytics")
+}
+
+model AnalyticsCache {
+  id          String    @id @default(uuid())
+  cacheKey    String    @unique @map("cache_key") @db.VarChar(500)
+  data        Json
+  expiresAt   DateTime  @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([cacheKey])
+  @@index([expiresAt])
+  @@map("analytics_cache")
+}
+
+// ==============================================
+// AI & INSIGHTS
+// ==============================================
+
+model AIInsight {
+  id               String       @id @default(uuid())
+  surveyId         String       @map("survey_id")
+  insightType      InsightType  @map("insight_type")
+  title            String       @db.VarChar(255)
+  description      String       @db.Text
+  data             Json         // Detailed insight data
+  confidence       Float        // AI confidence score (0-1)
+  priority         Priority     @default(MEDIUM)
+  actionable       Boolean      @default(false) // Can users act on this insight?
+  recommendedActions Json?      @map("recommended_actions")
+  isReviewed       Boolean      @default(false) @map("is_reviewed")
+  reviewedById     String?      @map("reviewed_by_id")
+  reviewedAt       DateTime?    @map("reviewed_at")
+  createdAt        DateTime     @default(now()) @map("created_at")
+
+  @@index([surveyId, insightType])
+  @@index([priority, isReviewed])
+  @@map("ai_insights")
+}
+
+// ==============================================
+// AUDIT & COMPLIANCE
+// ==============================================
+
+model AuditLog {
+  id             String       @id @default(uuid())
+  organizationId String       @map("organization_id")
+  userId         String?      @map("user_id")
+  surveyId       String?      @map("survey_id")
+  action         String       @db.VarChar(100) // CREATE, UPDATE, DELETE, VIEW, EXPORT
+  entityType     String       @map("entity_type") @db.VarChar(100) // User, Survey, Response
+  entityId       String?      @map("entity_id")
+  changes        Json?        // What was changed
+  ipAddress      String?      @map("ip_address") @db.Inet
+  userAgent      String?      @map("user_agent") @db.Text
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  // Relations
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  survey         Survey?      @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@index([userId, createdAt])
+  @@index([surveyId, createdAt])
+  @@index([action, entityType])
+  @@map("audit_logs")
+}
+
+model DataRetentionPolicy {
+  id               String    @id @default(uuid())
+  organizationId   String    @map("organization_id")
+  dataType         String    @map("data_type") @db.VarChar(100) // responses, analytics, audit_logs
+  retentionDays    Int       @map("retention_days")
+  isActive         Boolean   @default(true) @map("is_active")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@unique([organizationId, dataType])
+  @@index([organizationId])
+  @@map("data_retention_policies")
+}
+
+// ==============================================
+// ENUMS
+// ==============================================
+
+enum OrganizationSize {
+  STARTUP      // 1-50
+  SMALL        // 51-200
+  MEDIUM       // 201-1000
+  LARGE        // 1001-5000
+  ENTERPRISE   // 5000+
+}
+
+enum SubscriptionTier {
+  BASIC
+  PROFESSIONAL
+  ENTERPRISE
+  CUSTOM
+}
+
+enum UserRole {
+  SUPER_ADMIN    // Platform admin
+  ORG_ADMIN      // Organization admin
+  HR_ADMIN       // HR administrator
+  MANAGER        // Department/team manager
+  EMPLOYEE       // Regular employee
+  READONLY       // View-only access
+}
+
+enum SurveyCategory {
+  ENGAGEMENT
+  CULTURE
+  ONBOARDING
+  EXIT
+  PERFORMANCE
+  WELLBEING
+  DIVERSITY_INCLUSION
+  FEEDBACK_360
+  PULSE
+  CUSTOM
+}
+
+enum SurveyStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  CLOSED
+  ARCHIVED
+}
+
+enum TargetType {
+  ALL_USERS
+  DEPARTMENT
+  SPECIFIC_USERS
+  MANAGERS_ONLY
+  CUSTOM_FILTER
+}
+
+enum ResponseStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  SUBMITTED
+  EXPIRED
+}
+
+enum ReminderType {
+  INITIAL_INVITATION
+  FIRST_REMINDER
+  SECOND_REMINDER
+  FINAL_REMINDER
+  CUSTOM
+}
+
+enum ReminderStatus {
+  PENDING
+  SENT
+  FAILED
+  CANCELLED
+}
+
+enum InsightType {
+  ENGAGEMENT_TREND
+  SENTIMENT_ANALYSIS
+  RESPONSE_PATTERN
+  DEMOGRAPHIC_INSIGHT
+  ANOMALY_DETECTION
+  CORRELATION_ANALYSIS
+  PREDICTIVE_INSIGHT
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}

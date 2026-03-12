@@ -1,0 +1,59 @@
+# Multi-stage build for React frontend
+FROM node:20-alpine AS base
+
+WORKDIR /app
+
+# Copy package files
+COPY packages/frontend/package*.json ./
+COPY packages/shared ../shared/
+
+# Install dependencies
+RUN npm install --omit=dev --legacy-peer-deps && npm cache clean --force
+
+# Development stage
+FROM base AS development
+
+# Install all dependencies including dev dependencies
+RUN npm install --legacy-peer-deps
+
+# Copy source code
+COPY packages/frontend .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
+# Production build stage
+FROM base AS builder
+
+# Install dev dependencies for build
+RUN npm install --legacy-peer-deps
+
+# Copy source code
+COPY packages/frontend .
+
+# Build the application
+RUN npm run build
+
+# Production stage
+FROM nginx:alpine AS production
+
+# Copy custom nginx config
+COPY docker/nginx.conf /etc/nginx/nginx.conf
+
+# Copy built application
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+# Add non-root user for security
+RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001
+
+# Create nginx directories with proper permissions
+RUN mkdir -p /var/cache/nginx /var/run/nginx && \
+    chown -R nodejs:nodejs /var/cache/nginx /var/run/nginx /usr/share/nginx/html
+
+# Use non-root user
+USER nodejs
+
+EXPOSE 3000
+
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,13 @@
+# Grafana dashboard provisioning for Culture Amp Analytics Dashboard
+apiVersion: 1
+
+providers:
+  - name: 'Culture Amp Dashboards'
+    orgId: 1
+    folder: 'Culture Amp'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

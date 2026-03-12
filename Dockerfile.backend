@@ -1,0 +1,36 @@
+FROM node:18-alpine
+
+# Install curl and other utilities
+RUN apk add --no-cache curl
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY packages/backend/package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Install tsx globally for TypeScript execution
+RUN npm install -g tsx
+
+# Copy source code
+COPY packages/backend/ ./
+
+# Create missing directories and files
+RUN mkdir -p src/lib
+RUN mkdir -p src/services
+
+# Create basic logger if it doesn't exist
+RUN echo 'export const logger = { info: console.log, warn: console.warn, error: console.error, debug: console.debug }; export default logger;' > src/lib/logger.ts
+
+# Expose port
+EXPOSE 3001
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD curl -f http://localhost:3001/health || exit 1
+
+# Start the development server
+CMD ["tsx", "src/index.ts"]
