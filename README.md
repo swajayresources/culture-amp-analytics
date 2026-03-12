@@ -87,3 +87,9 @@ pulsehr-analytics-dashboard/
 ├── docker-compose.yml     # Full stack with Docker
 └── scripts/               # Setup and seed scripts
 ```
+
+## Demo
+
+**[▶ Watch Demo Video](https://github.com/swajayresources/culture-amp-analytics/releases/download/v1.0.0/Culture.Amp.Analytics.Dashboard.-.Google.Chrome.2025-09-26.12-12-52.mp4)**
+
+> Full demo video available in the [Releases](https://github.com/swajayresources/culture-amp-analytics/releases/tag/v1.0.0) section.
