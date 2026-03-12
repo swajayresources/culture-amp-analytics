@@ -23,7 +23,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({ children }) => {
           id: '1',
           firstName: 'Demo',
           lastName: 'User',
-          email: 'demo@cultureamp.com',
+          email: 'demo@pulsehr.com',
           role: 'HR_ADMIN' as const,
           organizationId: 'demo-org',
           isActive: true,
@@ -57,7 +57,7 @@ const SimpleLayout: React.FC<SimpleLayoutProps> = ({ children }) => {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <h1 className="text-xl font-semibold text-gray-900">
-                Culture Amp Analytics Dashboard
+                PulseHR Analytics Dashboard
               </h1>
             </div>
             <div className="relative">

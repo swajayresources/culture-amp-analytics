@@ -1,6 +1,6 @@
 # Installation Guide
 
-This guide will walk you through setting up the Culture Amp Analytics Dashboard project from scratch.
+This guide will walk you through setting up the PulseHR Analytics Dashboard project from scratch.
 
 ## Prerequisites
 
@@ -30,8 +30,8 @@ This is the easiest way to get started as it handles all dependencies automatica
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/culture-amp-analytics-dashboard
-cd culture-amp-analytics-dashboard
+git clone https://github.com/your-username/pulsehr-analytics-dashboard
+cd pulsehr-analytics-dashboard
 
 # 2. Set up environment variables
 cp .env.example .env
@@ -63,8 +63,8 @@ If you prefer to run services locally without Docker:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/culture-amp-analytics-dashboard
-cd culture-amp-analytics-dashboard
+git clone https://github.com/your-username/pulsehr-analytics-dashboard
+cd pulsehr-analytics-dashboard
 
 # Install all dependencies (this may take a few minutes)
 npm install
@@ -92,12 +92,12 @@ nano .env  # or use your preferred editor
 **PostgreSQL:**
 ```bash
 # Create database
-createdb culture_amp_analytics
-createdb culture_amp_analytics_test
+createdb pulsehr_analytics
+createdb pulsehr_analytics_test
 
 # Or using psql
-psql -c "CREATE DATABASE culture_amp_analytics;"
-psql -c "CREATE DATABASE culture_amp_analytics_test;"
+psql -c "CREATE DATABASE pulsehr_analytics;"
+psql -c "CREATE DATABASE pulsehr_analytics_test;"
 ```
 
 **Redis:**
@@ -152,7 +152,7 @@ npm run dev
 
 ### Default Login
 
-- **Email**: `admin@cultureamp.com`
+- **Email**: `admin@pulsehr.com`
 - **Password**: `admin123`
 
 ### Verify Installation
@@ -214,7 +214,7 @@ npm run docker:clean     # Clean up Docker resources
 ### Project Structure
 
 ```
-culture-amp-analytics-dashboard/
+pulsehr-analytics-dashboard/
 ├── packages/
 │   ├── frontend/        # React TypeScript app
 │   ├── backend/         # Node.js API server
@@ -297,7 +297,7 @@ npm install
 ### Backend (.env)
 ```bash
 # Database
-DATABASE_URL=postgresql://postgres:postgres123@localhost:5432/culture_amp_analytics
+DATABASE_URL=postgresql://postgres:postgres123@localhost:5432/pulsehr_analytics
 
 # Redis
 REDIS_URL=redis://:redis123@localhost:6379
@@ -322,7 +322,7 @@ VITE_API_URL=http://localhost:3001/api
 VITE_SOCKET_URL=http://localhost:3001
 
 # Application
-VITE_APP_NAME=Culture Amp Analytics Dashboard
+VITE_APP_NAME=PulseHR Analytics Dashboard
 
 # Features
 VITE_ENABLE_AI_INSIGHTS=true

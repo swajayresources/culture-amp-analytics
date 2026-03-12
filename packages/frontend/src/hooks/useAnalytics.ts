@@ -207,7 +207,7 @@ export function useManagerRecommendations(departmentId?: string) {
   };
 }
 
-// AI Analytics with specific survey data
+// AI Analytics with specific analytics data
 export function useAnalyzeSurvey() {
   return useApiMutation<ApiResponse<SentimentAnalysisResult>, {
     surveyId: string;

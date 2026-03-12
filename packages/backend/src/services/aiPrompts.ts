@@ -1,5 +1,5 @@
 /**
- * AI Prompts for Employee Survey Analysis
+ * AI Prompts for HR Analytics Analysis
  * Optimized for Claude API and HR/survey context
  */
 
@@ -18,7 +18,7 @@ export class AIPrompts {
    * Analyzes employee feedback with HR-specific emotional intelligence
    */
   static sentimentAnalysis(responses: string[], context?: PromptContext): string {
-    return `You are an expert HR analyst specializing in employee sentiment analysis. Analyze the following ${responses.length} employee survey responses for sentiment, emotions, and key themes.
+    return `You are an expert HR analyst specializing in employee sentiment analysis. Analyze the following ${responses.length} HR analytics responses for sentiment, emotions, and key themes.
 
 CONTEXT:
 ${context?.surveyTitle ? `- Survey: "${context.surveyTitle}"` : ''}
@@ -97,10 +97,10 @@ Focus on:
    * Provides comprehensive analysis of survey results
    */
   static surveyInsights(surveyData: any, context?: PromptContext): string {
-    return `You are a senior HR analytics consultant analyzing employee survey data. Provide strategic insights and recommendations based on the following survey results.
+    return `You are a senior HR analytics consultant analyzing HR analytics data. Provide strategic insights and recommendations based on the following survey results.
 
 SURVEY CONTEXT:
-- Survey Title: "${context?.surveyTitle || 'Employee Survey'}"
+- Survey Title: "${context?.surveyTitle || 'HR Analytics'}"
 - Category: ${context?.surveyCategory || 'General'}
 - Organization: ${context?.organizationName || 'Company'}
 - Response Count: ${context?.responseCount || 'N/A'}

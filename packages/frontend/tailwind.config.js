@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        'culture-amp': {
+        'pulsehr': {
           50: '#f0f9ff',
           500: '#3b82f6',
           600: '#2563eb',

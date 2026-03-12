@@ -1,7 +1,7 @@
 describe('Analytics Dashboard E2E Tests', () => {
   beforeEach(() => {
     // Login before each test
-    cy.login('admin@cultureamp.com', 'admin123');
+    cy.login('admin@pulsehr.com', 'admin123');
 
     // Mock API responses for consistent testing
     cy.intercept('GET', '/api/analytics*', { fixture: 'analytics-data.json' }).as('getAnalytics');

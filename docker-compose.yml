@@ -4,10 +4,10 @@ services:
   # PostgreSQL Database
   postgres:
     image: postgres:15-alpine
-    container_name: culture-amp-db
+    container_name: pulsehr-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-culture_amp_analytics}
+      POSTGRES_DB: ${POSTGRES_DB:-pulsehr_analytics}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     volumes:
@@ -16,7 +16,7 @@ services:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-culture_amp_analytics}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-pulsehr_analytics}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -26,7 +26,7 @@ services:
   # Redis for caching and sessions
   redis:
     image: redis:7-alpine
-    container_name: culture-amp-redis
+    container_name: pulsehr-redis
     restart: unless-stopped
     command: redis-server --requirepass ${REDIS_PASSWORD:-redis123}
     environment:
@@ -48,12 +48,12 @@ services:
     build:
       context: .
       dockerfile: packages/backend/Dockerfile.dev
-    container_name: culture-amp-backend
+    container_name: pulsehr-backend
     restart: unless-stopped
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 3001
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-culture_amp_analytics}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-pulsehr_analytics}
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis123}@redis:6379
       JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-change-in-production}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
@@ -86,7 +86,7 @@ services:
     build:
       context: .
       dockerfile: packages/frontend/Dockerfile.dev
-    container_name: culture-amp-frontend
+    container_name: pulsehr-frontend
     restart: unless-stopped
     environment:
       REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL:-http://localhost:3001/api}
@@ -109,7 +109,7 @@ services:
   # Nginx Reverse Proxy (Optional for production-like setup)
   nginx:
     image: nginx:alpine
-    container_name: culture-amp-nginx
+    container_name: pulsehr-nginx
     restart: unless-stopped
     ports:
       - "80:80"

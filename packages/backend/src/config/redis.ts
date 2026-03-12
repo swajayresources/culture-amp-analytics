@@ -11,7 +11,7 @@ const redisConfig = {
   lazyConnect: true,
   connectTimeout: 10000,
   commandTimeout: 5000,
-  keyPrefix: process.env.REDIS_PREFIX || 'culture_amp:',
+  keyPrefix: process.env.REDIS_PREFIX || 'pulsehr:',
   db: parseInt(process.env.REDIS_DB || '0')
 };
 

@@ -20,7 +20,7 @@ const SimpleSurveyBuilder: React.FC = () => {
     <div className="p-6">
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Survey Builder</h1>
-        <p className="text-gray-600 mt-2">Create and manage employee surveys</p>
+        <p className="text-gray-600 mt-2">Create and manage HR analyticss</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -124,7 +124,7 @@ const SimpleSurveyBuilder: React.FC = () => {
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Surveys</h3>
             <div className="space-y-3">
               <div className="p-3 bg-gray-50 rounded-lg">
-                <p className="font-medium text-gray-900 text-sm">Q4 Employee Survey</p>
+                <p className="font-medium text-gray-900 text-sm">Q4 HR Analytics</p>
                 <p className="text-xs text-gray-600">Active • 124 responses</p>
               </div>
               <div className="p-3 bg-gray-50 rounded-lg">

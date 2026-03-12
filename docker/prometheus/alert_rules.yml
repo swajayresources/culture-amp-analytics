@@ -1,6 +1,6 @@
-# Alert rules for Culture Amp Analytics Dashboard
+# Alert rules for PulseHR Analytics Dashboard
 groups:
-  - name: culture-amp-alerts
+  - name: pulsehr-alerts
     rules:
       # High error rate alert
       - alert: HighErrorRate
@@ -8,7 +8,7 @@ groups:
         for: 5m
         labels:
           severity: warning
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "High error rate detected"
           description: "Error rate is {{ $value }}% which is above the 5% threshold"
@@ -19,7 +19,7 @@ groups:
         for: 2m
         labels:
           severity: critical
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "Very high error rate detected"
           description: "Error rate is {{ $value }}% which is above the 10% threshold"
@@ -30,7 +30,7 @@ groups:
         for: 10m
         labels:
           severity: warning
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "High memory usage detected"
           description: "Memory usage is {{ $value }}% which is above the 80% threshold"
@@ -41,7 +41,7 @@ groups:
         for: 5m
         labels:
           severity: critical
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "Critical memory usage detected"
           description: "Memory usage is {{ $value }}% which is above the 90% threshold"
@@ -52,7 +52,7 @@ groups:
         for: 5m
         labels:
           severity: warning
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "Slow response time detected"
           description: "Average response time is {{ $value }}ms which is above the 2s threshold"
@@ -73,7 +73,7 @@ groups:
         for: 15m
         labels:
           severity: warning
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "Low request rate detected"
           description: "Request rate is {{ $value }} requests/minute which might indicate service issues"
@@ -84,7 +84,7 @@ groups:
         for: 10m
         labels:
           severity: warning
-          service: culture-amp-backend
+          service: pulsehr-backend
         annotations:
           summary: "High CPU usage detected"
           description: "CPU usage rate is high, might indicate performance issues"

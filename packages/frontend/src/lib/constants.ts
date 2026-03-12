@@ -12,14 +12,14 @@ export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localho
 export const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL || 'ws://localhost:3001';
 
 // Application Configuration
-export const APP_NAME = 'Culture Amp Analytics Dashboard';
+export const APP_NAME = 'PulseHR Analytics Dashboard';
 export const APP_VERSION = '1.0.0';
-export const APP_DESCRIPTION = 'Professional employee survey analytics platform';
+export const APP_DESCRIPTION = 'Professional HR analytics analytics platform';
 
 // Authentication
-export const TOKEN_KEY = 'culture_amp_token';
-export const REFRESH_TOKEN_KEY = 'culture_amp_refresh_token';
-export const USER_KEY = 'culture_amp_user';
+export const TOKEN_KEY = 'pulsehr_token';
+export const REFRESH_TOKEN_KEY = 'pulsehr_refresh_token';
+export const USER_KEY = 'pulsehr_user';
 
 // API Timeouts (in milliseconds)
 export const API_TIMEOUT = 30000;
@@ -336,11 +336,11 @@ export const WS_EVENTS = {
 
 // Local Storage Keys
 export const STORAGE_KEYS = {
-  THEME: 'culture_amp_theme',
-  SIDEBAR_COLLAPSED: 'culture_amp_sidebar_collapsed',
-  DASHBOARD_LAYOUT: 'culture_amp_dashboard_layout',
-  TABLE_PREFERENCES: 'culture_amp_table_preferences',
-  FILTER_PREFERENCES: 'culture_amp_filter_preferences'
+  THEME: 'pulsehr_theme',
+  SIDEBAR_COLLAPSED: 'pulsehr_sidebar_collapsed',
+  DASHBOARD_LAYOUT: 'pulsehr_dashboard_layout',
+  TABLE_PREFERENCES: 'pulsehr_table_preferences',
+  FILTER_PREFERENCES: 'pulsehr_filter_preferences'
 };
 
 // Error Messages

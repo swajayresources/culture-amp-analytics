@@ -1,10 +1,10 @@
-# Grafana dashboard provisioning for Culture Amp Analytics Dashboard
+# Grafana dashboard provisioning for PulseHR Analytics Dashboard
 apiVersion: 1
 
 providers:
-  - name: 'Culture Amp Dashboards'
+  - name: 'PulseHR Dashboards'
     orgId: 1
-    folder: 'Culture Amp'
+    folder: 'PulseHR'
     type: file
     disableDeletion: false
     updateIntervalSeconds: 10

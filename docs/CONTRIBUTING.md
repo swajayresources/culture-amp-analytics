@@ -1,6 +1,6 @@
 # Contributing Guide
 
-Welcome to the Culture Amp Analytics Dashboard project! This guide will help you understand our development process and coding standards.
+Welcome to the PulseHR Analytics Dashboard project! This guide will help you understand our development process and coding standards.
 
 ## Development Setup
 
@@ -13,8 +13,8 @@ Welcome to the Culture Amp Analytics Dashboard project! This guide will help you
 ### Local Development
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/culture-amp-analytics-dashboard
-cd culture-amp-analytics-dashboard
+git clone https://github.com/your-username/pulsehr-analytics-dashboard
+cd pulsehr-analytics-dashboard
 
 # Install dependencies
 npm install

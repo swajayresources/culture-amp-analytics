@@ -14,7 +14,7 @@ export const config = cleanEnv(process.env, {
 
   // Redis
   REDIS_URL: str({ default: 'redis://localhost:6379' }),
-  REDIS_PREFIX: str({ default: 'culture_amp:' }),
+  REDIS_PREFIX: str({ default: 'pulsehr:' }),
 
   // JWT & Authentication
   JWT_SECRET: str({ desc: 'Secret key for JWT tokens' }),
@@ -52,7 +52,7 @@ export const config = cleanEnv(process.env, {
   SMTP_SECURE: bool({ default: false }),
   SMTP_USER: str({ default: '' }),
   SMTP_PASSWORD: str({ default: '' }),
-  FROM_EMAIL: str({ default: 'noreply@cultureamp-analytics.com' }),
+  FROM_EMAIL: str({ default: 'noreply@pulsehr-analytics.com' }),
 
   // Frontend
   FRONTEND_URL: url({ default: 'http://localhost:3000' }),
@@ -83,7 +83,7 @@ export const config = cleanEnv(process.env, {
 
   // Database Seeding
   AUTO_SEED_DATABASE: bool({ default: false }),
-  SEED_ADMIN_EMAIL: str({ default: 'admin@cultureamp.com' }),
+  SEED_ADMIN_EMAIL: str({ default: 'admin@pulsehr.com' }),
   SEED_ADMIN_PASSWORD: str({ default: 'admin123' }),
 
   // Feature Flags

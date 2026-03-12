@@ -1,7 +1,7 @@
 {
-  "name": "culture-amp-analytics-dashboard",
+  "name": "pulsehr-analytics-dashboard",
   "version": "1.0.0",
-  "description": "Employee Survey Data Analytics Platform for Culture Amp",
+  "description": "HR Analytics Platform for PulseHR",
   "private": true,
   "workspaces": [
     "packages/*"
@@ -111,14 +111,14 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/culture-amp-analytics-dashboard.git"
+    "url": "https://github.com/your-username/pulsehr-analytics-dashboard.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/culture-amp-analytics-dashboard/issues"
+    "url": "https://github.com/your-username/pulsehr-analytics-dashboard/issues"
   },
-  "homepage": "https://github.com/your-username/culture-amp-analytics-dashboard#readme",
+  "homepage": "https://github.com/your-username/pulsehr-analytics-dashboard#readme",
   "keywords": [
-    "culture-amp",
+    "pulsehr",
     "analytics",
     "survey",
     "employee-experience",

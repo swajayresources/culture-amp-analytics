@@ -497,7 +497,7 @@ const SurveyManagement: React.FC<SurveyManagementProps> = ({
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Survey Management</h1>
-            <p className="text-gray-600">Create, manage, and analyze employee surveys</p>
+            <p className="text-gray-600">Create, manage, and analyze HR analyticss</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -729,7 +729,7 @@ const SurveyManagement: React.FC<SurveyManagementProps> = ({
                 Delete "{showDeleteConfirm?.title}"?
               </h3>
               <p className="text-gray-600">
-                This action cannot be undone. All survey data and responses will be permanently deleted.
+                This action cannot be undone. All analytics data and responses will be permanently deleted.
               </p>
             </div>
           </div>

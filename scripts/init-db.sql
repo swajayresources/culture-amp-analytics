@@ -1,16 +1,16 @@
--- Culture Amp Analytics Dashboard - Database Initialization Script
+-- PulseHR Analytics Dashboard - Database Initialization Script
 -- This script sets up the initial database configuration
 
 -- Create database if it doesn't exist
-SELECT 'CREATE DATABASE culture_amp_analytics'
-WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'culture_amp_analytics')\gexec
+SELECT 'CREATE DATABASE pulsehr_analytics'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'pulsehr_analytics')\gexec
 
 -- Create test database if it doesn't exist
-SELECT 'CREATE DATABASE culture_amp_analytics_test'
-WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'culture_amp_analytics_test')\gexec
+SELECT 'CREATE DATABASE pulsehr_analytics_test'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'pulsehr_analytics_test')\gexec
 
 -- Connect to the main database
-\c culture_amp_analytics;
+\c pulsehr_analytics;
 
 -- Enable necessary extensions
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";

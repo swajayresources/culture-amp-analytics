@@ -89,15 +89,15 @@ export function LoginForm({ onSuccess, redirectTo }: LoginFormProps) {
   const handleDemoLogin = async (role: 'admin' | 'manager' | 'employee') => {
     const demoCredentials: Record<typeof role, LoginCredentials> = {
       admin: {
-        email: 'admin@cultureamp.com',
+        email: 'admin@pulsehr.com',
         password: 'admin123',
       },
       manager: {
-        email: 'manager@cultureamp.com',
+        email: 'manager@pulsehr.com',
         password: 'manager123',
       },
       employee: {
-        email: 'employee@cultureamp.com',
+        email: 'employee@pulsehr.com',
         password: 'employee123',
       },
     };
@@ -130,7 +130,7 @@ export function LoginForm({ onSuccess, redirectTo }: LoginFormProps) {
             Sign in to your account
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            Culture Amp Analytics Dashboard
+            PulseHR Analytics Dashboard
           </p>
         </div>
 

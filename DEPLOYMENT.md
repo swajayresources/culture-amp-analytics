@@ -1,6 +1,6 @@
-# Deployment Guide - Culture Amp Analytics Dashboard
+# Deployment Guide - PulseHR Analytics Dashboard
 
-This guide provides comprehensive instructions for deploying the Culture Amp Analytics Dashboard in both development and production environments.
+This guide provides comprehensive instructions for deploying the PulseHR Analytics Dashboard in both development and production environments.
 
 ## Table of Contents
 
@@ -38,7 +38,7 @@ For the fastest way to get the application running:
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd culture-amp-analytics-dashboard
+cd pulsehr-analytics-dashboard
 
 # Copy environment file and configure
 cp .env.example .env
@@ -141,7 +141,7 @@ sudo chmod +x /usr/local/bin/docker-compose
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd culture-amp-analytics-dashboard
+cd pulsehr-analytics-dashboard
 
 # Set up production environment
 cp .env.production .env
@@ -191,7 +191,7 @@ NODE_ENV=production
 APP_VERSION=1.0.0
 
 # Database Configuration
-POSTGRES_DB=culture_amp_analytics
+POSTGRES_DB=pulsehr_analytics
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=your-secure-password
 POSTGRES_PORT=5432
@@ -331,7 +331,7 @@ netstat -tulpn | grep :3001
 docker-compose exec postgres pg_isready
 
 # Connect to database
-docker-compose exec postgres psql -U postgres -d culture_amp_analytics
+docker-compose exec postgres psql -U postgres -d pulsehr_analytics
 
 # Reset database
 npm run db:reset
@@ -503,17 +503,17 @@ docker stats --format "table {{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}"
 
 ```bash
 # Create backup
-docker-compose exec postgres pg_dump -U postgres culture_amp_analytics > backup.sql
+docker-compose exec postgres pg_dump -U postgres pulsehr_analytics > backup.sql
 
 # Restore backup
-docker-compose exec -T postgres psql -U postgres culture_amp_analytics < backup.sql
+docker-compose exec -T postgres psql -U postgres pulsehr_analytics < backup.sql
 ```
 
 ### Full System Backup
 
 ```bash
 # Backup volumes
-docker run --rm -v culture-amp-analytics-dashboard_postgres_data:/data -v $(pwd):/backup alpine tar czf /backup/postgres_backup.tar.gz -C /data .
+docker run --rm -v pulsehr-analytics-dashboard_postgres_data:/data -v $(pwd):/backup alpine tar czf /backup/postgres_backup.tar.gz -C /data .
 ```
 
 ## Support and Maintenance

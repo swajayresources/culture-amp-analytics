@@ -9,7 +9,7 @@ function TestApp() {
       minHeight: '100vh'
     }}>
       <h1 style={{ color: '#333', fontSize: '2rem' }}>
-        🎉 Culture Amp Analytics Dashboard
+        🎉 PulseHR Analytics Dashboard
       </h1>
       <p style={{ color: '#666', fontSize: '1.2rem', marginBottom: '2rem' }}>
         React app is working! No white screen anymore.
@@ -47,7 +47,7 @@ function TestApp() {
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
         }}>
           <h2 style={{ color: '#059669', marginTop: 0 }}>🔧 Survey Builder</h2>
-          <p>Create and manage employee surveys</p>
+          <p>Create and manage HR analyticss</p>
           <button style={{
             backgroundColor: '#10b981',
             color: 'white',

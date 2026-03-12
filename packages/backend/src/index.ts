@@ -116,7 +116,7 @@ class App {
     // API root
     this.app.get('/api', (req, res) => {
       res.json({
-        message: 'Culture Amp Analytics Dashboard API',
+        message: 'PulseHR Analytics Dashboard API',
         version: '1.0.0',
         documentation: '/api-docs',
         endpoints: {
@@ -134,7 +134,7 @@ class App {
     // Root endpoint
     this.app.get('/', (req, res) => {
       res.json({
-        message: 'Culture Amp Analytics Dashboard API',
+        message: 'PulseHR Analytics Dashboard API',
         status: 'running',
         documentation: '/api-docs'
       });

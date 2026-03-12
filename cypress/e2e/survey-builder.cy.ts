@@ -1,7 +1,7 @@
 describe('Survey Builder E2E Tests', () => {
   beforeEach(() => {
     // Login before each test
-    cy.login('admin@cultureamp.com', 'admin123');
+    cy.login('admin@pulsehr.com', 'admin123');
 
     // Mock API responses
     cy.intercept('GET', '/api/surveys/*', { fixture: 'survey-details.json' }).as('getSurvey');
@@ -138,7 +138,7 @@ describe('Survey Builder E2E Tests', () => {
       // Wait for survey to load
       cy.wait('@getSurvey');
 
-      // Verify survey data is loaded
+      // Verify analytics data is loaded
       cy.get('[data-testid="survey-title-input"]')
         .should('have.value', 'Employee Engagement Survey 2024');
 

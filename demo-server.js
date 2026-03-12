@@ -1,4 +1,4 @@
-// Quick Demo Server to show Culture Amp Analytics Dashboard working
+// Quick Demo Server to show PulseHR Analytics Dashboard working
 const http = require('http');
 const url = require('url');
 
@@ -81,7 +81,7 @@ const htmlDashboard = `
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Culture Amp Analytics Dashboard - Demo</title>
+    <title>PulseHR Analytics Dashboard - Demo</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -207,8 +207,8 @@ const htmlDashboard = `
 </head>
 <body>
     <div class="header">
-        <h1>🏢 Culture Amp Analytics Dashboard</h1>
-        <p>Employee Survey Data Analytics Platform - Demo Version</p>
+        <h1>🏢 PulseHR Analytics Dashboard</h1>
+        <p>HR Analytics Platform - Demo Version</p>
     </div>
 
     <div class="container">
@@ -292,7 +292,7 @@ const htmlDashboard = `
     </div>
 
     <div class="footer">
-        <p>🚀 Culture Amp Analytics Dashboard - Deployed with Docker</p>
+        <p>🚀 PulseHR Analytics Dashboard - Deployed with Docker</p>
         <p>Database: PostgreSQL | Cache: Redis | Backend: Node.js | Frontend: React</p>
     </div>
 
@@ -343,7 +343,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, () => {
-  console.log('🚀 Culture Amp Analytics Dashboard Demo Server');
+  console.log('🚀 PulseHR Analytics Dashboard Demo Server');
   console.log(`📊 Dashboard: http://localhost:${port}`);
   console.log(`🔧 API Health: http://localhost:${port}/api/health`);
   console.log(`📈 Analytics: http://localhost:${port}/api/analytics`);

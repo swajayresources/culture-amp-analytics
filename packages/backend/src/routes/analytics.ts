@@ -329,7 +329,7 @@ router.get('/engagement-risks', requireMinimumRole('HR_ADMIN'), asyncHandler(asy
   const { departmentId, timeframe = '30d' } = req.query;
 
   try {
-    // Get recent survey data
+    // Get recent analytics data
     const whereClause: any = {
       organizationId: req.user!.organizationId,
       status: 'SUBMITTED',
@@ -454,7 +454,7 @@ router.get('/manager-recommendations/:departmentId?', requireMinimumRole('MANAGE
     if (recentSurveys.length === 0) {
       return res.json({
         recommendations: [],
-        message: 'No recent survey data available for recommendations',
+        message: 'No recent analytics data available for recommendations',
       });
     }
 

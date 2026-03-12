@@ -7,17 +7,17 @@ const swaggerOptions = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'Culture Amp Analytics Dashboard API',
+      title: 'PulseHR Analytics Dashboard API',
       version: '1.0.0',
-      description: 'A comprehensive employee survey analytics platform API',
+      description: 'A comprehensive HR analytics analytics platform API',
       contact: {
         name: 'API Support',
-        email: 'support@cultureamp-analytics.com',
+        email: 'support@pulsehr-analytics.com',
       },
     },
     servers: [
       {
-        url: config.NODE_ENV === 'production' ? 'https://api.cultureamp-analytics.com' : `http://localhost:${config.PORT}`,
+        url: config.NODE_ENV === 'production' ? 'https://api.pulsehr-analytics.com' : `http://localhost:${config.PORT}`,
         description: config.NODE_ENV === 'production' ? 'Production server' : 'Development server',
       },
     ],
@@ -325,7 +325,7 @@ export function setupSwagger(app: Express): void {
     // Swagger UI
     app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
       explorer: true,
-      customSiteTitle: 'Culture Amp Analytics API',
+      customSiteTitle: 'PulseHR Analytics API',
       customfavIcon: '/favicon.ico',
       swaggerOptions: {
         persistAuthorization: true,

@@ -171,13 +171,13 @@ const EnhancedSurveyCreator: React.FC<EnhancedSurveyCreatorProps> = ({
       });
     });
 
-    // Set initial survey data
+    // Set initial analytics data
     if (initialData?.surveyData) {
       newCreator.JSON = initialData.surveyData;
     } else {
       // Enhanced default survey structure
       newCreator.JSON = {
-        title: 'New Employee Survey',
+        title: 'New HR Analytics',
         description: 'Please take a few minutes to share your feedback with us.',
         showProgressBar: true,
         showQuestionNumbers: false,

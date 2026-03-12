@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the comprehensive database schema for the Culture Amp Analytics Dashboard, designed for production-ready employee survey analytics with enterprise-grade features including multi-tenancy, hierarchical organizations, real-time analytics, AI insights, and comprehensive audit trails.
+This document describes the comprehensive database schema for the PulseHR Analytics Dashboard, designed for production-ready HR analytics analytics with enterprise-grade features including multi-tenancy, hierarchical organizations, real-time analytics, AI insights, and comprehensive audit trails.
 
 ## 🏗️ Architecture Principles
 
@@ -528,4 +528,4 @@ ORDER BY idx_scan DESC;
 3. **Production**: Apply during maintenance window
 4. **Rollback**: Keep rollback scripts for each migration
 
-This schema provides a solid foundation for a production-ready employee survey analytics platform with enterprise features, performance optimization, and compliance capabilities.
+This schema provides a solid foundation for a production-ready HR analytics analytics platform with enterprise features, performance optimization, and compliance capabilities.

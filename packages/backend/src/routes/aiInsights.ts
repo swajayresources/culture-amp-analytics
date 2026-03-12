@@ -243,7 +243,7 @@ router.delete('/:id', requireMinimumRole('HR_ADMIN'), asyncHandler(async (req: A
   });
 }));
 
-// Helper function to generate insights from survey data
+// Helper function to generate insights from analytics data
 async function generateSurveyInsights(survey: any, insightType?: string): Promise<any[]> {
   const insights = [];
   const responses = survey.surveyResponses;

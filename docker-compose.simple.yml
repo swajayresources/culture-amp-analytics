@@ -2,9 +2,9 @@ services:
   # Database
   postgres:
     image: postgres:15-alpine
-    container_name: culture-amp-db
+    container_name: pulsehr-db
     environment:
-      POSTGRES_DB: culture_amp_db
+      POSTGRES_DB: pulsehr_db
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     ports:
@@ -12,7 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d culture_amp_db"]
+      test: ["CMD-SHELL", "pg_isready -U user -d pulsehr_db"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -20,7 +20,7 @@ services:
   # Redis
   redis:
     image: redis:7-alpine
-    container_name: culture-amp-redis
+    container_name: pulsehr-redis
     ports:
       - "6379:6379"
     volumes:
@@ -36,7 +36,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.frontend
-    container_name: culture-amp-frontend
+    container_name: pulsehr-frontend
     ports:
       - "3000:3000"
     environment:
@@ -52,11 +52,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.backend
-    container_name: culture-amp-backend
+    container_name: pulsehr-backend
     ports:
       - "3001:3001"
     environment:
-      - DATABASE_URL=postgresql://user:password@postgres:5432/culture_amp_db
+      - DATABASE_URL=postgresql://user:password@postgres:5432/pulsehr_db
       - REDIS_URL=redis://redis:6379
       - NODE_ENV=development
       - PORT=3001

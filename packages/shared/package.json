@@ -1,1 +1,1 @@
-{"name":"@culture-amp/shared","version":"1.0.0","private":true,"scripts":{"build":"echo shared built"}}
+{"name":"@pulsehr/shared","version":"1.0.0","private":true,"scripts":{"build":"echo shared built"}}

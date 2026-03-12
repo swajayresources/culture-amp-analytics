@@ -1,4 +1,4 @@
-# Grafana datasource provisioning for Culture Amp Analytics Dashboard
+# Grafana datasource provisioning for PulseHR Analytics Dashboard
 apiVersion: 1
 
 datasources:

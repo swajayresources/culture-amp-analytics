@@ -255,7 +255,7 @@ export class AIAnalyticsService {
     const startTime = Date.now();
 
     try {
-      // Fetch survey data
+      // Fetch analytics data
       const survey = await prisma.survey.findUnique({
         where: { id: surveyId },
         include: {
@@ -284,7 +284,7 @@ export class AIAnalyticsService {
         throw new Error(`Survey with ID ${surveyId} not found`);
       }
 
-      // Prepare survey data for analysis
+      // Prepare analytics data for analysis
       const surveyData = this.prepareSurveyDataForAI(survey);
       const enhancedContext: PromptContext = {
         ...context,
@@ -659,7 +659,7 @@ export class AIAnalyticsService {
   }
 
   private prepareSurveyDataForAI(survey: any): any {
-    // Prepare and anonymize survey data for AI analysis
+    // Prepare and anonymize analytics data for AI analysis
     const responses = survey.surveyResponses.map((response: any) => ({
       responseData: response.responseData,
       department: response.user?.department?.name || 'Unknown',

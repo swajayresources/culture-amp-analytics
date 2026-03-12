@@ -294,8 +294,8 @@ export const useAnalyticsStore = create<AnalyticsStore>()(
           return false;
         }
 
-        // Department filter (would need survey data to fully implement)
-        // Category filter (would need survey data to fully implement)
+        // Department filter (would need analytics data to fully implement)
+        // Category filter (would need analytics data to fully implement)
 
         return true;
       });

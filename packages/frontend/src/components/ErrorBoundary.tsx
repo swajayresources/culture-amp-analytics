@@ -79,7 +79,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryCo
         `Additional Details:\n${JSON.stringify(this.state.error.context, null, 2)}`
       );
 
-      window.open(`mailto:support@cultureamp.com?subject=${subject}&body=${body}`);
+      window.open(`mailto:support@pulsehr.com?subject=${subject}&body=${body}`);
     }
   };
 

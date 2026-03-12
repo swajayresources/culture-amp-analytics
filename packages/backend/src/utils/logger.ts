@@ -34,7 +34,7 @@ const logger = winston.createLogger({
   level: config.LOG_LEVEL,
   format: config.NODE_ENV === 'production' ? prodFormat : devFormat,
   defaultMeta: {
-    service: 'culture-amp-analytics',
+    service: 'pulsehr-analytics',
     environment: config.NODE_ENV,
   },
   transports: [

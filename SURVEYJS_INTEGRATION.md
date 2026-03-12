@@ -1,10 +1,10 @@
-# SurveyJS Integration - Professional Survey Creation Interface
+# FormEngine Integration - Professional Survey Creation Interface
 
-This document provides a comprehensive guide to the SurveyJS integration implemented for the Culture Amp Analytics Dashboard. The integration provides a professional, HR-focused survey creation and management system with advanced features specifically designed for employee experience surveys.
+This document provides a comprehensive guide to the FormEngine integration implemented for the PulseHR Analytics Dashboard. The integration provides a professional, HR-focused survey creation and management system with advanced features specifically designed for employee experience surveys.
 
 ## 🌟 Features Overview
 
-### Core SurveyJS Integration
+### Core FormEngine Integration
 - **Survey Creator Component**: Professional questionnaire building interface
 - **Survey Runner**: Preview and testing with multiple device views
 - **Custom Question Types**: Employee survey-specific question components
@@ -12,7 +12,7 @@ This document provides a comprehensive guide to the SurveyJS integration impleme
 - **Conditional Logic**: Advanced branching and skip logic
 - **Multi-language Support**: Internationalization preparation
 
-### Employee Survey Specific Features
+### HR Analytics Specific Features
 - **Pre-built Question Libraries**: Engagement, satisfaction, wellness questions
 - **Role-based Question Sets**: Different questions for managers vs. individual contributors
 - **Anonymous vs. Identified Responses**: Configurable privacy settings
@@ -33,7 +33,7 @@ src/
 │   ├── survey-templates.ts              # HR-focused survey templates
 │   └── survey-custom-questions.ts       # Custom question types and helpers
 └── styles/
-    └── survey-theme.css                 # Culture Amp design system styling
+    └── survey-theme.css                 # PulseHR design system styling
 ```
 
 ## 🚀 Quick Start
@@ -419,7 +419,7 @@ const organizationSettings = {
 ## 🚦 Getting Started Checklist
 
 ### Setup
-- [ ] Install SurveyJS dependencies (already included)
+- [ ] Install FormEngine dependencies (already included)
 - [ ] Import survey theme CSS
 - [ ] Register custom question types
 - [ ] Configure organization settings
@@ -475,12 +475,12 @@ Serializer.addClass('custom-question', [], () => new CustomQuestionType(''));
 ### Common Issues
 
 #### Survey Creator Not Loading
-- Ensure all SurveyJS dependencies are installed
+- Ensure all FormEngine dependencies are installed
 - Check for CSS import errors
 - Verify custom question type registration
 
 #### Styling Issues
-- Import survey-theme.css after SurveyJS styles
+- Import survey-theme.css after FormEngine styles
 - Check for CSS conflicts with existing styles
 - Use CSS specificity or !important if needed
 
@@ -504,7 +504,7 @@ Serializer.addClass('custom-question', [], () => new CustomQuestionType(''));
 - Test surveys before deployment
 
 ### Technical Implementation
-- Always validate survey data
+- Always validate analytics data
 - Implement proper error handling
 - Use TypeScript for type safety
 - Follow React best practices
@@ -528,11 +528,11 @@ To extend the survey system:
 
 ## 📝 License
 
-This SurveyJS integration is part of the Culture Amp Analytics Dashboard project. See the main project license for details.
+This FormEngine integration is part of the PulseHR Analytics Dashboard project. See the main project license for details.
 
 ---
 
-## 💡 Tips for Culture Amp-Style Surveys
+## 💡 Tips for PulseHR-Style Surveys
 
 ### Engagement Survey Best Practices
 - Start with broad satisfaction questions
@@ -555,4 +555,4 @@ This SurveyJS integration is part of the Culture Amp Analytics Dashboard project
 - Cover communication and support
 - Provide actionable feedback format
 
-This comprehensive SurveyJS integration provides a professional, scalable, and user-friendly survey system specifically designed for employee experience and HR use cases, matching the quality and functionality that Culture Amp users would expect.
+This comprehensive FormEngine integration provides a professional, scalable, and user-friendly survey system specifically designed for employee experience and HR use cases, matching the quality and functionality that PulseHR users would expect.

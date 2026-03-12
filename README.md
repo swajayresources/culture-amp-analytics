@@ -1,6 +1,6 @@
-# Culture Amp Analytics Dashboard
+# PulseHR Analytics Dashboard
 
-Enterprise-grade employee survey data analytics platform built for the Culture Amp software engineering internship application. Full-stack TypeScript/React app with real-time analytics, role-based access, and interactive visualizations.
+Enterprise-grade HR analytics data analytics platform built for the PulseHR software engineering project. Full-stack TypeScript/React app with real-time analytics, role-based access, and interactive visualizations.
 
 ## What It Does
 
@@ -61,8 +61,8 @@ Frontend: http://localhost:3000
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@cultureamp.com | admin123 |
-| Manager | manager@cultureamp.com | manager123 |
+| Admin | admin@pulsehr.com | admin123 |
+| Manager | manager@pulsehr.com | manager123 |
 
 ## Tech Stack
 
@@ -79,7 +79,7 @@ Frontend: http://localhost:3000
 ## Project Structure
 
 ```
-culture-amp-analytics-dashboard/
+pulsehr-analytics-dashboard/
 ├── packages/
 │   ├── frontend/          # React app
 │   └── backend/           # Express API

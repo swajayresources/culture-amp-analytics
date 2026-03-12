@@ -18,7 +18,7 @@ vi.mock('@/lib/api', () => ({
   }
 }));
 
-// Mock SurveyJS components
+// Mock FormEngine components
 vi.mock('survey-creator-react', () => ({
   SurveyCreatorComponent: ({ creator }: any) => (
     <div data-testid="survey-creator">
@@ -157,7 +157,7 @@ vi.mock('@/lib/survey-templates', () => ({
 // Test data
 const mockSurvey = {
   id: 'survey-123',
-  title: 'Test Employee Survey',
+  title: 'Test HR Analytics',
   description: 'A test survey for employee feedback',
   type: 'engagement' as const,
   status: 'draft' as const,
@@ -301,7 +301,7 @@ describe('SurveyBuilder', () => {
 
       await waitFor(() => {
         expect(apiClient.getSurvey).toHaveBeenCalledWith('survey-123');
-        expect(screen.getByDisplayValue('Test Employee Survey')).toBeInTheDocument();
+        expect(screen.getByDisplayValue('Test HR Analytics')).toBeInTheDocument();
       });
     });
 
@@ -313,11 +313,11 @@ describe('SurveyBuilder', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByDisplayValue('Test Employee Survey')).toBeInTheDocument();
+        expect(screen.getByDisplayValue('Test HR Analytics')).toBeInTheDocument();
       });
 
       // Update survey title
-      const titleInput = screen.getByDisplayValue('Test Employee Survey');
+      const titleInput = screen.getByDisplayValue('Test HR Analytics');
       await user.clear(titleInput);
       await user.type(titleInput, 'Updated Survey Title');
 
@@ -350,7 +350,7 @@ describe('SurveyBuilder', () => {
       });
 
       // Form fields should be disabled
-      const titleInput = screen.getByDisplayValue('Test Employee Survey');
+      const titleInput = screen.getByDisplayValue('Test HR Analytics');
       expect(titleInput).toBeDisabled();
     });
   });
@@ -528,7 +528,7 @@ describe('SurveyBuilder', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByDisplayValue('Test Employee Survey')).toBeInTheDocument();
+        expect(screen.getByDisplayValue('Test HR Analytics')).toBeInTheDocument();
       });
 
       // Click publish button
@@ -578,11 +578,11 @@ describe('SurveyBuilder', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByDisplayValue('Test Employee Survey')).toBeInTheDocument();
+        expect(screen.getByDisplayValue('Test HR Analytics')).toBeInTheDocument();
       });
 
       // Make a change
-      const titleInput = screen.getByDisplayValue('Test Employee Survey');
+      const titleInput = screen.getByDisplayValue('Test HR Analytics');
       await user.type(titleInput, ' - Updated');
 
       // Fast forward auto-save interval
@@ -662,7 +662,7 @@ describe('SurveyBuilder', () => {
       await user.click(retryButton);
 
       await waitFor(() => {
-        expect(screen.getByDisplayValue('Test Employee Survey')).toBeInTheDocument();
+        expect(screen.getByDisplayValue('Test HR Analytics')).toBeInTheDocument();
       });
     });
   });

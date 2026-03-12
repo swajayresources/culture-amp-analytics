@@ -442,7 +442,7 @@ describe('SurveyService', () => {
   });
 
   describe('validateSurveyData', () => {
-    it('should validate complete survey data', () => {
+    it('should validate complete analytics data', () => {
       const validSurvey = {
         title: 'Test Survey',
         description: 'Test Description',

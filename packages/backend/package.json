@@ -1,5 +1,5 @@
 {
-  "name": "@culture-amp/backend",
+  "name": "@pulsehr/backend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -118,6 +118,6 @@
     "esbuild": "^0.19.3"
   },
   "peerDependencies": {
-    "@culture-amp/shared": "*"
+    "@pulsehr/shared": "*"
   }
 }

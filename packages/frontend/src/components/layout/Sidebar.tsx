@@ -144,7 +144,7 @@ const Sidebar: React.FC = () => {
               <BarChart3 className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h1 className="text-lg font-semibold text-gray-900">Culture Amp</h1>
+              <h1 className="text-lg font-semibold text-gray-900">PulseHR</h1>
               <p className="text-xs text-gray-500">Analytics Dashboard</p>
             </div>
           </div>
